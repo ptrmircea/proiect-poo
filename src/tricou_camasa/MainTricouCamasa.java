@@ -88,5 +88,43 @@ public class MainTricouCamasa {
         System.out.println(articol);
         System.out.println(tricou);
         System.out.println(camasa);
+
+        Object[] tricouri = {
+            new Tricou("Nike", "S", "albastru", "bumbac", 100.0, 20, true, true, "rotund", "regular", "Romania"),
+            new Tricou("Adidas", "M", "negru", "bumbac", 85.5, 30, false, true, "rotund", "slim", "Germania"),
+            new Tricou("Puma", "L", "alb", "poliester", 70.0, 15, true, true, "V", "oversize", "Turcia"),
+            new Tricou("Zara", "M", "gri", "bumbac", 59.9, 25, false, true, "polo", "regular", "Spania"),
+            new Tricou("H&M", "S", "verde", "bumbac", 39.9, 40, true, true, "rotund", "oversize", "Bangladesh"),
+            new Tricou("Levi's", "L", "negru", "bumbac", 120.0, 10, true, true, "rotund", "regular", "Romania"),
+            new Tricou("Reserved", "XL", "albastru", "poliester", 49.0, 18, false, false, "V", "slim", "Polonia"),
+            new Tricou("Bershka", "M", "rosu", "bumbac", 55.0, 22, true, true, "rotund", "oversize", "Turcia"),
+            new Tricou("Tommy", "L", "alb", "bumbac", 140.0, 12, false, true, "polo", "slim", "Portugalia"),
+            new Tricou("Lacoste", "M", "galben", "bumbac", 180.0, 7, false, true, "polo", "regular", "Franta")
+        };
+
+        Object[] camasi = {
+            new Camasa("Zara", "L", "alb", "bumbac", 200.0, 8, true, false, "italian", "slim", "uni"),
+            new Camasa("Hugo Boss", "M", "albastru", "bumbac", 450.0, 5, true, false, "italian", "slim", "dungi"),
+            new Camasa("H&M", "S", "alb", "bumbac", 89.9, 25, false, true, "button-down", "regular", "uni"),
+            new Camasa("Tommy", "L", "albastru", "bumbac", 260.0, 9, true, false, "button-down", "regular", "carouri"),
+            new Camasa("Massimo Dutti", "M", "negru", "poliester", 320.0, 6, true, false, "italian", "slim", "uni"),
+            new Camasa("Reserved", "XL", "gri", "bumbac", 120.0, 14, false, true, "clasic", "regular", "dungi"),
+            new Camasa("Mango", "S", "roz", "bumbac", 99.0, 11, false, true, "clasic", "relaxed", "uni"),
+            new Camasa("Calvin Klein", "L", "alb", "bumbac", 380.0, 4, true, false, "italian", "slim", "dungi"),
+            new Camasa("Pull&Bear", "M", "verde", "bumbac", 79.0, 20, false, true, "button-down", "oversize", "carouri"),
+            new Camasa("Lacoste", "M", "albastru", "bumbac", 290.0, 10, false, false, "polo", "regular", "uni")
+        };
+
+        System.out.println();
+        System.out.println("Vector tricouri:");
+        for (int i = 0; i < tricouri.length; i++) {
+            System.out.println((i + 1) + ". " + tricouri[i]);
+        }
+
+        System.out.println();
+        System.out.println("Vector camasi:");
+        for (int i = 0; i < camasi.length; i++) {
+            System.out.println((i + 1) + ". " + camasi[i]);
+        }
     }
 }
