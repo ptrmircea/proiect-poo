@@ -8,10 +8,10 @@ public class MainFustaPantaloni {
         System.out.println("Constructori fara argumente:");
         System.out.println("Articol: " + articolFaraArg);
         System.out.println("Fusta: " + fustaFaraArg);
-        System.out.println("Pantalon: " + pantaloniFaraArg);
-        Imbracaminte articol = new Imbracaminte("Levi's", "32", "albastru", "denim", 150.0, 5);
-        Fusta fusta = new Fusta("H&M", "S", "negru", "poliester", 90.0, 15, true, true, "mini", "clos");
-        Pantalon pantaloni = new Pantalon("Zara", "M", "bej", "bumbac", 200.0, 8, true, true, "cargo", "inalta");
+        System.out.println("Pantaloni: " + pantaloniFaraArg);
+        Imbracaminte articol = new Imbracaminte("Diesel", "32", "albastru", "denim", 150.0, 5);
+        Fusta fusta = new Fusta("Orsay", "S", "negru", "poliester", 90.0, 15, true, true, "mini", "clos");
+        Pantalon pantaloni = new Pantalon("Guess", "M", "bej", "bumbac", 200.0, 8, true, true, "cargo", "inalta");
         System.out.println();
         System.out.println("Constructori cu toate argumentele:");
         System.out.println("Articol: " + articol);
@@ -19,10 +19,10 @@ public class MainFustaPantaloni {
         System.out.println("Pantaloni: " + pantaloni);
         Imbracaminte copieArticol = new Imbracaminte(articol);
         Fusta copieFusta = new Fusta(fusta);
-        Pantalon copiePantalon = new Pantalon(pantaloni);
-        copieArticol.setBrand("H&M");
-        copieFusta.setBrand("Zara");
-        copiePantalon.setBrand("Bershka");
+        Pantalon copiePantaloni = new Pantalon(pantaloni);
+        copieArticol.setBrand("Gap");
+        copieFusta.setBrand("Desigual");
+        copiePantaloni.setBrand("Replay");
         System.out.println();
         System.out.println("Constructori de copiere:");
         System.out.println("Articol original: " + articol);
@@ -30,8 +30,8 @@ public class MainFustaPantaloni {
         System.out.println("Fusta originala: " + fusta);
         System.out.println("Fusta copie: " + copieFusta);
         System.out.println("Pantaloni originali: " + pantaloni);
-        System.out.println("Pantaloni copie: " + copiePantalon);
-        articol.setBrand("Wrangler");
+        System.out.println("Pantaloni copie: " + copiePantaloni);
+        articol.setBrand("Pepe Jeans");
         articol.setMarime("34");
         articol.setCuloare("negru");
         articol.setMaterial("bumbac");
@@ -52,23 +52,80 @@ public class MainFustaPantaloni {
         System.out.println("Articol: " + articol.getBrand() + ", " + articol.getMarime() + ", " + articol.getCuloare() + ", " + articol.getMaterial() + ", " + articol.getPret() + ", " + articol.getStoc());
         System.out.println("Fusta: " + fusta.getMarime() + ", fermoar " + fusta.isCuFermoar() + ", captusita " + fusta.isCaptusita() + ", lungime " + fusta.getLungime() + ", croi " + fusta.getTipCroi());
         System.out.println("Pantaloni: " + pantaloni.getCuloare() + ", curea " + pantaloni.isCuCurea() + ", buzunare " + pantaloni.isCuBuzunare() + ", model " + pantaloni.getModel() + ", talie " + pantaloni.getTalie());
-        articol.aplicaReducere(40);
-        fusta.aplicaReducere(20);
-        pantaloni.aplicaReducere(15);
+        articol.aplicaReducere(50);
+        fusta.aplicaReducere(10);
+        pantaloni.aplicaReducere(25);
+
         System.out.println();
         System.out.println("Dupa reducere:");
         System.out.println("Articol pret: " + articol.getPret());
         System.out.println("Fusta pret: " + fusta.getPret());
         System.out.println("Pantaloni pret: " + pantaloni.getPret());
+
         System.out.println();
         System.out.println("Disponibilitate:");
-        System.out.println("Articol, 15 buc: " + articol.verificaDisponibilitate(15));
-        System.out.println("Fusta, 20 buc: " + fusta.verificaDisponibilitate(20));
-        System.out.println("Pantaloni, 25 buc: " + pantaloni.verificaDisponibilitate(25));
+        System.out.println("Articol, 10 buc: " + articol.verificaDisponibilitate(10));
+        System.out.println("Fusta, 5 buc: " + fusta.verificaDisponibilitate(5));
+        System.out.println("Pantaloni, 10 buc: " + pantaloni.verificaDisponibilitate(10));
+
         System.out.println();
         System.out.println("Dupa modificari:");
         System.out.println(articol);
         System.out.println(fusta);
         System.out.println(pantaloni);
+
+        Object[] articole = {
+                new Imbracaminte("Esprit", "M", "alb", "bumbac", 100.0, 5),
+                new Imbracaminte("Sinsay", "S", "negru", "bumbac", 80.0, 10),
+                new Imbracaminte("Lee", "L", "albastru", "denim", 250.0, 7),
+                new Imbracaminte("Reebok", "M", "rosu", "poliester", 180.0, 12),
+                new Imbracaminte("Fila", "XL", "gri", "poliester", 190.0, 9),
+                new Imbracaminte("Kappa", "S", "verde", "bumbac", 120.0, 15),
+                new Imbracaminte("Vero Moda", "M", "roz", "in", 140.0, 6),
+                new Imbracaminte("Only", "L", "maro", "lana", 160.0, 8),
+                new Imbracaminte("Cropp", "S", "galben", "bumbac", 90.0, 20),
+                new Imbracaminte("House", "M", "bej", "bumbac", 95.0, 18)
+        };
+
+        Object[] fuste = {
+                new Fusta("Orsay", "S", "negru", "poliester", 90.0, 15, true, true, "mini", "clos"),
+                new Fusta("Stradivarius", "M", "alb", "bumbac", 120.0, 10, false, true, "midi", "evazat"),
+                new Fusta("Desigual", "S", "rosu", "satin", 150.0, 8, true, false, "maxi", "creion"),
+                new Fusta("Benetton", "L", "gri", "lana", 110.0, 12, true, true, "midi", "clos"),
+                new Fusta("Terranova", "XS", "albastru", "denim", 85.0, 20, false, false, "mini", "evazat"),
+                new Fusta("Sinsay", "M", "verde", "poliester", 70.0, 18, true, false, "mini", "clos"),
+                new Fusta("Cropp", "S", "roz", "bumbac", 65.0, 22, false, true, "midi", "evazat"),
+                new Fusta("Vero Moda", "M", "negru", "piele", 350.0, 4, true, true, "midi", "creion"),
+                new Fusta("Guess", "L", "bleumarin", "bumbac", 200.0, 7, true, false, "maxi", "clos"),
+                new Fusta("Superdry", "S", "alb", "bumbac", 260.0, 6, false, true, "mini", "plisat")
+        };
+
+        Object[] pantaloniVector = {
+                new Pantalon("Guess", "M", "bej", "bumbac", 200.0, 8, true, true, "cargo", "inalta"),
+                new Pantalon("Diesel", "L", "albastru", "denim", 349.0, 10, true, true, "blugi", "medie"),
+                new Pantalon("Colin's", "S", "negru", "bumbac", 119.0, 25, false, true, "chino", "medie"),
+                new Pantalon("Under Armour", "M", "gri", "poliester", 220.0, 14, false, true, "jogger", "joasa"),
+                new Pantalon("Champion", "L", "negru", "poliester", 250.0, 12, false, true, "trening", "medie"),
+                new Pantalon("Jack&Jones", "M", "maro", "bumbac", 139.0, 16, true, true, "eleganti", "inalta"),
+                new Pantalon("Esprit", "S", "alb", "in", 180.0, 9, true, false, "evazati", "inalta"),
+                new Pantalon("Pepe Jeans", "M", "albastru", "denim", 129.0, 20, false, true, "blugi", "joasa"),
+                new Pantalon("Replay", "XL", "bleumarin", "bumbac", 300.0, 5, true, true, "chino", "medie"),
+                new Pantalon("New Balance", "L", "negru", "lana", 420.0, 4, true, true, "eleganti", "medie")
+        };
+        System.out.println();
+        System.out.println("Vector articole:");
+        for (int i = 0; i < articole.length; i++) {
+            System.out.println((i + 1) + ". " + articole[i]);
+        }
+        System.out.println();
+        System.out.println("Vector fuste:");
+        for (int i = 0; i < fuste.length; i++) {
+            System.out.println((i + 1) + ". " + fuste[i]);
+        }
+        System.out.println();
+        System.out.println("Vector pantaloni:");
+        for (int i = 0; i < pantaloniVector.length; i++) {
+            System.out.println((i + 1) + ". " + pantaloniVector[i]);
+        }
     }
 }
