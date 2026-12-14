@@ -1,6 +1,7 @@
 package tricou_camasa;
 
 import comun.Imbracaminte;
+import java.util.Scanner;
 
 public class MainTricouCamasa {
     public static void main(String[] args) {
@@ -125,6 +126,52 @@ public class MainTricouCamasa {
         System.out.println("Vector camasi:");
         for (int i = 0; i < camasi.length; i++) {
             System.out.println((i + 1) + ". " + camasi[i]);
+        }
+
+        System.out.println();
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Pret maxim tricou (cu punct pentru zecimale): ");
+        double pretMax = Double.parseDouble(sc.nextLine());
+        System.out.print("Culoare tricou: ");
+        String culoare = sc.nextLine().trim();
+        System.out.println("Rezultate tricouri:");
+        afiseazaTricouri(tricouri, pretMax, culoare);
+
+        System.out.println();
+        System.out.print("Marime camasa: ");
+        String marime = sc.nextLine().trim();
+        System.out.print("Camasa eleganta (da/nu): ");
+        boolean eleganta = sc.nextLine().trim().equalsIgnoreCase("da");
+        System.out.println("Rezultate camasi:");
+        afiseazaCamasi(camasi, marime, eleganta);
+        sc.close();
+    }
+
+    public static void afiseazaTricouri(Object[] v, double pretMax, String culoare) {
+        boolean gasit = false;
+        for (Object o : v) {
+            Tricou t = (Tricou) o;
+            if (t.getPret() <= pretMax && t.getCuloare().equalsIgnoreCase(culoare)) {
+                System.out.println(t);
+                gasit = true;
+            }
+        }
+        if (!gasit) {
+            System.out.println("Niciun tricou nu respecta conditiile.");
+        }
+    }
+
+    public static void afiseazaCamasi(Object[] v, String marime, boolean eleganta) {
+        boolean gasit = false;
+        for (Object o : v) {
+            Camasa c = (Camasa) o;
+            if (c.getMarime().equalsIgnoreCase(marime) && c.isEleganta() == eleganta) {
+                System.out.println(c);
+                gasit = true;
+            }
+        }
+        if (!gasit) {
+            System.out.println("Nicio camasa nu respecta conditiile.");
         }
     }
 }
