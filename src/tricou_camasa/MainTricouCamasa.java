@@ -2,6 +2,7 @@ package tricou_camasa;
 
 import comun.Imbracaminte;
 import java.util.Scanner;
+import javax.swing.SwingUtilities;
 
 public class MainTricouCamasa {
     public static void main(String[] args) {
@@ -128,6 +129,8 @@ public class MainTricouCamasa {
             System.out.println((i + 1) + ". " + camasi[i]);
         }
 
+        // ex 4
+        /*
         System.out.println();
         Scanner sc = new Scanner(System.in);
         System.out.print("Pret maxim tricou (cu punct pentru zecimale): ");
@@ -145,6 +148,8 @@ public class MainTricouCamasa {
         System.out.println("Rezultate camasi:");
         afiseazaCamasi(camasi, marime, eleganta);
         sc.close();
+        */
+        SwingUtilities.invokeLater(() -> new GUITricouCamasa(tricouri, camasi));
     }
 
     public static void afiseazaTricouri(Object[] v, double pretMax, String culoare) {
