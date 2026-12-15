@@ -15,7 +15,7 @@ import javax.swing.JTextField;
 public class GUITricouCamasa extends JFrame {
     public GUITricouCamasa(Object[] tricouri, Object[] camasi) {
         super("Tricouri si camasi");
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 
         JTextField campPretMax = new JTextField(7);
         JComboBox<String> listaCulori = new JComboBox<>(new String[]{"albastru", "negru", "alb", "gri", "verde", "rosu", "galben"});
