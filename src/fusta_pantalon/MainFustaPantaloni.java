@@ -1,28 +1,36 @@
 package fusta_pantalon;
 import comun.Imbracaminte;
+import java.util.Scanner;
+import javax.swing.SwingUtilities;
 public class MainFustaPantaloni {
     public static void main(String[] args) {
         Imbracaminte articolFaraArg = new Imbracaminte();
         Fusta fustaFaraArg = new Fusta();
         Pantalon pantaloniFaraArg = new Pantalon();
+
         System.out.println("Constructori fara argumente:");
         System.out.println("Articol: " + articolFaraArg);
         System.out.println("Fusta: " + fustaFaraArg);
-        System.out.println("Pantaloni: " + pantaloniFaraArg);
+        System.out.println("Pantalon: " + pantaloniFaraArg);
+
         Imbracaminte articol = new Imbracaminte("Diesel", "32", "albastru", "denim", 150.0, 5);
         Fusta fusta = new Fusta("Orsay", "S", "negru", "poliester", 90.0, 15, true, true, "mini", "clos");
         Pantalon pantaloni = new Pantalon("Guess", "M", "bej", "bumbac", 200.0, 8, true, true, "cargo", "inalta");
+
         System.out.println();
         System.out.println("Constructori cu toate argumentele:");
         System.out.println("Articol: " + articol);
         System.out.println("Fusta: " + fusta);
         System.out.println("Pantaloni: " + pantaloni);
+
         Imbracaminte copieArticol = new Imbracaminte(articol);
         Fusta copieFusta = new Fusta(fusta);
         Pantalon copiePantaloni = new Pantalon(pantaloni);
+
         copieArticol.setBrand("Gap");
         copieFusta.setBrand("Desigual");
         copiePantaloni.setBrand("Replay");
+
         System.out.println();
         System.out.println("Constructori de copiere:");
         System.out.println("Articol original: " + articol);
@@ -31,30 +39,35 @@ public class MainFustaPantaloni {
         System.out.println("Fusta copie: " + copieFusta);
         System.out.println("Pantaloni originali: " + pantaloni);
         System.out.println("Pantaloni copie: " + copiePantaloni);
+
         articol.setBrand("Pepe Jeans");
         articol.setMarime("34");
         articol.setCuloare("negru");
         articol.setMaterial("bumbac");
         articol.setPret(180.0);
         articol.setStoc(12);
+
         fusta.setMarime("M");
         fusta.setCuFermoar(false);
         fusta.setCaptusita(false);
         fusta.setLungime("maxi");
         fusta.setTipCroi("evazat");
+
         pantaloni.setCuloare("negru");
         pantaloni.setCuCurea(false);
         pantaloni.setCuBuzunare(false);
         pantaloni.setModel("blugi");
         pantaloni.setTalie("medie");
+
         System.out.println();
         System.out.println("Set si get:");
         System.out.println("Articol: " + articol.getBrand() + ", " + articol.getMarime() + ", " + articol.getCuloare() + ", " + articol.getMaterial() + ", " + articol.getPret() + ", " + articol.getStoc());
         System.out.println("Fusta: " + fusta.getMarime() + ", fermoar " + fusta.isCuFermoar() + ", captusita " + fusta.isCaptusita() + ", lungime " + fusta.getLungime() + ", croi " + fusta.getTipCroi());
         System.out.println("Pantaloni: " + pantaloni.getCuloare() + ", curea " + pantaloni.isCuCurea() + ", buzunare " + pantaloni.isCuBuzunare() + ", model " + pantaloni.getModel() + ", talie " + pantaloni.getTalie());
-        articol.aplicaReducere(50);
-        fusta.aplicaReducere(10);
-        pantaloni.aplicaReducere(25);
+
+        articol.aplicaReducere(40);
+        fusta.aplicaReducere(20);
+        pantaloni.aplicaReducere(15);
 
         System.out.println();
         System.out.println("Dupa reducere:");
@@ -64,9 +77,9 @@ public class MainFustaPantaloni {
 
         System.out.println();
         System.out.println("Disponibilitate:");
-        System.out.println("Articol, 10 buc: " + articol.verificaDisponibilitate(10));
-        System.out.println("Fusta, 5 buc: " + fusta.verificaDisponibilitate(5));
-        System.out.println("Pantaloni, 10 buc: " + pantaloni.verificaDisponibilitate(10));
+        System.out.println("Articol, 15 buc: " + articol.verificaDisponibilitate(15));
+        System.out.println("Fusta, 20 buc: " + fusta.verificaDisponibilitate(20));
+        System.out.println("Pantaloni, 25 buc: " + pantaloni.verificaDisponibilitate(25));
 
         System.out.println();
         System.out.println("Dupa modificari:");
@@ -112,20 +125,72 @@ public class MainFustaPantaloni {
                 new Pantalon("Replay", "XL", "bleumarin", "bumbac", 300.0, 5, true, true, "chino", "medie"),
                 new Pantalon("New Balance", "L", "negru", "lana", 420.0, 4, true, true, "eleganti", "medie")
         };
+
         System.out.println();
         System.out.println("Vector articole:");
         for (int i = 0; i < articole.length; i++) {
             System.out.println((i + 1) + ". " + articole[i]);
         }
+
         System.out.println();
         System.out.println("Vector fuste:");
         for (int i = 0; i < fuste.length; i++) {
             System.out.println((i + 1) + ". " + fuste[i]);
         }
+
         System.out.println();
         System.out.println("Vector pantaloni:");
         for (int i = 0; i < pantaloniVector.length; i++) {
             System.out.println((i + 1) + ". " + pantaloniVector[i]);
+        }
+
+        // Cerinta 16.12.2026
+        /*
+        System.out.println();
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Tip croi fusta (clos/evazat/creion/plisat): ");
+        String tipCroi = sc.nextLine().trim();
+        System.out.print("Fusta cu fermoar (da/nu): ");
+        boolean cuFermoar = sc.nextLine().trim().equalsIgnoreCase("da");
+        System.out.println("Rezultate fuste:");
+        afiseazaFuste(fuste, tipCroi, cuFermoar);
+
+        System.out.println();
+        System.out.print("Pret maxim pantalon (cu punct pentru zecimale): ");
+        double pretMax = Double.parseDouble(sc.nextLine().trim());
+        System.out.print("Material pantalon: ");
+        String material = sc.nextLine().trim();
+        System.out.println("Rezultate pantaloni:");
+        afiseazaPantaloni(pantaloniVector, pretMax, material);
+        sc.close();
+        */
+        // Cerinta 13.01.2027
+        SwingUtilities.invokeLater(() -> new GUIFustaPantaloni(fuste, pantaloniVector));
+    }
+    public static void afiseazaFuste(Object[] v, String tipCroi, boolean cuFermoar) {
+        boolean gasit = false;
+        for (Object o : v) {
+            Fusta f = (Fusta) o;
+            if (f.getTipCroi().equalsIgnoreCase(tipCroi) && f.isCuFermoar() == cuFermoar) {
+                System.out.println(f);
+                gasit = true;
+            }
+        }
+        if (!gasit) {
+            System.out.println("Nicio fusta nu respecta conditiile.");
+        }
+    }
+    public static void afiseazaPantaloni(Object[] v, double pretMax, String material) {
+        boolean gasit = false;
+        for (Object o : v) {
+            Pantalon p = (Pantalon) o;
+            if (p.getPret() <= pretMax && p.getMaterial().equalsIgnoreCase(material)) {
+                System.out.println(p);
+                gasit = true;
+            }
+        }
+        if (!gasit) {
+            System.out.println("Niciun pantalon nu respecta conditiile.");
         }
     }
 }
