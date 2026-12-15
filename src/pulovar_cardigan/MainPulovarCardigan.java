@@ -112,46 +112,10 @@ public class MainPulovarCardigan {
         System.out.println(cardigan);
 
         // vector cu 10 pulovare
-        Object[] pulovare = new Object[10];
-        pulovare[0] = new Pulovar("ZaraKnit", "L", "bej", "lana merinos", 200.0,
-                10, "pe gat", "gros", 90.0, "iarna", true);
-        pulovare[1] = new Pulovar("Mango", "M", "gri", "bumbac", 150.0,
-                15, "rotund", "subtire", 40.0, "primavara", false);
-        pulovare[2] = new Pulovar("H&M", "S", "negru", "acril", 90.0,
-                20, "pe gat", "mediu", 20.0, "toamna", true);
-        pulovare[3] = new Pulovar("Tommy", "XL", "bleumarin", "lana merinos", 250.0,
-                5, "v", "gros", 80.0, "iarna", false);
-        pulovare[4] = new Pulovar("Zara", "M", "rosu", "bumbac", 120.0,
-                12, "rotund", "subtire", 30.0, "primavara", true);
-        pulovare[5] = new Pulovar("Nike", "L", "alb", "poliester", 100.0,
-                25, "pe gat", "mediu", 10.0, "vara", true);
-        pulovare[6] = new Pulovar("Reserved", "S", "verde", "lana", 180.0,
-                8, "v", "gros", 70.0, "iarna", false);
-        pulovare[7] = new Pulovar("Pull&Bear", "M", "galben", "bumbac", 95.0,
-                18, "rotund", "subtire", 25.0, "primavara", true);
-        pulovare[8] = new Pulovar();
-        pulovare[9] = new Pulovar(pulovar);
+        Object[] pulovare = getVectorPulovare();
 
         // vector cu 10 cardigane
-        Object[] cardigane = new Object[10];
-        cardigane[0] = new Cardigan("Mango", "S", "crem", "bumbac organic", 150.0,
-                8, 7, "nasturi", "lung", false, "gri");
-        cardigane[1] = new Cardigan("Zara", "M", "negru", "lana", 200.0,
-                10, 5, "fermoar", "scurt", true, "negru");
-        cardigane[2] = new Cardigan("H&M", "L", "bej", "bumbac", 130.0,
-                14, 6, "nasturi", "mediu", false, "bej");
-        cardigane[3] = new Cardigan("Tommy", "XL", "bleumarin", "lana merinos", 220.0,
-                6, 8, "nasturi", "lung", true, "alb");
-        cardigane[4] = new Cardigan("Reserved", "S", "roz", "bumbac", 110.0,
-                20, 4, "fermoar", "scurt", false, "roz");
-        cardigane[5] = new Cardigan("Pull&Bear", "M", "gri", "acril", 90.0,
-                22, 6, "nasturi", "mediu", false, "gri");
-        cardigane[6] = new Cardigan("Mango", "L", "verde", "lana", 170.0,
-                9, 7, "nasturi", "lung", true, "verde");
-        cardigane[7] = new Cardigan("Zara", "S", "alb", "bumbac organic", 140.0,
-                11, 5, "fermoar", "scurt", false, "alb");
-        cardigane[8] = new Cardigan();
-        cardigane[9] = new Cardigan(cardigan);
+        Object[] cardigane = getVectorCardigane();
 
         System.out.println();
         System.out.println("Vector cu 10 pulovare:");
@@ -185,11 +149,9 @@ public class MainPulovarCardigan {
         sc.close();
     }
 
-    public static void deschideFereastra() {
-        Pulovar pulovar = new Pulovar("ZaraKnit", "L", "bej", "lana merinos", 200.0, 10,
-                "pe gat", "gros", 90.0, "iarna", true);
-        Cardigan cardigan = new Cardigan("Mango", "S", "crem", "bumbac organic", 150.0, 8,
-                7, "nasturi", "lung", false, "gri");
+    public static Object[] getVectorPulovare() {
+        Pulovar bazaCopiePulovar = new Pulovar("Hollister", "M", "gri", "bumbac", 110.0,
+                9, "rotund", "subtire", 15.0, "toamna", true);
 
         Object[] pulovare = new Object[10];
         pulovare[0] = new Pulovar("ZaraKnit", "L", "bej", "lana merinos", 200.0,
@@ -209,7 +171,13 @@ public class MainPulovarCardigan {
         pulovare[7] = new Pulovar("Pull&Bear", "M", "galben", "bumbac", 95.0,
                 18, "rotund", "subtire", 25.0, "primavara", true);
         pulovare[8] = new Pulovar();
-        pulovare[9] = new Pulovar(pulovar);
+        pulovare[9] = new Pulovar(bazaCopiePulovar);
+        return pulovare;
+    }
+
+    public static Object[] getVectorCardigane() {
+        Cardigan bazaCopieCardigan = new Cardigan("H&M", "M", "negru", "lana", 140.0,
+                9, 6, "nasturi", "mediu", false, "negru");
 
         Object[] cardigane = new Object[10];
         cardigane[0] = new Cardigan("Mango", "S", "crem", "bumbac organic", 150.0,
@@ -229,7 +197,13 @@ public class MainPulovarCardigan {
         cardigane[7] = new Cardigan("Zara", "S", "alb", "bumbac organic", 140.0,
                 11, 5, "fermoar", "scurt", false, "alb");
         cardigane[8] = new Cardigan();
-        cardigane[9] = new Cardigan(cardigan);
+        cardigane[9] = new Cardigan(bazaCopieCardigan);
+        return cardigane;
+    }
+
+    public static void deschideFereastra() {
+        Object[] pulovare = getVectorPulovare();
+        Object[] cardigane = getVectorCardigane();
 
         SwingUtilities.invokeLater(() -> new GUIPulovarCardigan(pulovare, cardigane));
     }
