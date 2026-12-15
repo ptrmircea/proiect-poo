@@ -16,46 +16,52 @@ public class GUIFustaPantaloni extends JFrame {
     public GUIFustaPantaloni(Object[] fuste, Object[] pantaloni) {
         super("Fuste si pantaloni");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 
-        JComboBox<String> boxCroi = new JComboBox<>(new String[]{"clos", "evazat", "creion", "plisat"});
-        JComboBox<String> boxFermoar = new JComboBox<>(new String[]{"Da", "Nu"});
-        JButton btnF = new JButton("Fuste");
+        JComboBox<String> listaCroi = new JComboBox<>(new String[]{"clos", "evazat", "creion", "plisat"});
+        JComboBox<String> listaFermoar = new JComboBox<>(new String[]{"Da", "Nu"});
+        JButton butonFuste = new JButton("Cauta fuste");
+        JPanel randFuste = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        randFuste.add(new JLabel("Croi:"));
+        randFuste.add(listaCroi);
+        randFuste.add(new JLabel("Fermoar:"));
+        randFuste.add(listaFermoar);
+        randFuste.add(butonFuste);
 
-        JPanel p1 = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        p1.add(new JLabel("Croi:"));
-        p1.add(boxCroi);
-        p1.add(new JLabel("Fermoar:"));
-        p1.add(boxFermoar);
-        p1.add(btnF);
+        JTextField campPretMax = new JTextField(7);
+        JTextField campMaterial = new JTextField(10);
+        JButton butonPantaloni = new JButton("Cauta pantaloni");
+        JPanel randPantaloni = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        randPantaloni.add(new JLabel("Pret maxim:"));
+        randPantaloni.add(campPretMax);
+        randPantaloni.add(new JLabel("Material:"));
+        randPantaloni.add(campMaterial);
+        randPantaloni.add(butonPantaloni);
 
-        JTextField campPret = new JTextField(6);
-        JTextField campMat = new JTextField(8);
-        JButton btnP = new JButton("Pantaloni");
+        JPanel filtre = new JPanel(new GridLayout(2, 1));
+        filtre.add(randFuste);
+        filtre.add(randPantaloni);
+        add(filtre, BorderLayout.NORTH);
 
-        JPanel p2 = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        p2.add(new JLabel("Pret max:"));
-        p2.add(campPret);
-        p2.add(new JLabel("Material:"));
-        p2.add(campMat);
-        p2.add(btnP);
+        JTextArea rezultate = new JTextArea(12, 65);
+        rezultate.setEditable(false);
+        rezultate.setLineWrap(true);
+        rezultate.setWrapStyleWord(true);
+        add(new JScrollPane(rezultate), BorderLayout.CENTER);
 
-        JPanel sus = new JPanel(new GridLayout(2, 1));
-        sus.add(p1);
-        sus.add(p2);
-        add(sus, BorderLayout.NORTH);
+        butonFuste.addActionListener(e -> {
+            String tipCroi = (String) listaCroi.getSelectedItem();
+            boolean cuFermoar = "Da".equals(listaFermoar.getSelectedItem());
+            rezultate.setText(filtreazaFuste(fuste, tipCroi, cuFermoar));
+        });
 
-        JTextArea afisaj = new JTextArea(10, 60);
-        afisaj.setEditable(false);
-        add(new JScrollPane(afisaj), BorderLayout.CENTER);
-
-        btnF.addActionListener(e -> afisaj.setText(
-                filtreazaFuste(fuste, (String) boxCroi.getSelectedItem(), "Da".equals(boxFermoar.getSelectedItem()))
-        ));
-        btnP.addActionListener(e -> {
+        butonPantaloni.addActionListener(e -> {
             try {
-                afisaj.setText(filtreazaPantaloni(pantaloni, Double.parseDouble(campPret.getText()), campMat.getText().trim()));
-            } catch (NumberFormatException ex) {
-                afisaj.setText("Pret invalid.");
+                double pretMax = Double.parseDouble(campPretMax.getText());
+                String material = campMaterial.getText().trim();
+                rezultate.setText(filtreazaPantaloni(pantaloni, pretMax, material));
+            } catch (NumberFormatException exceptie) {
+                rezultate.setText("Introdu un pret maxim valid, cu punct pentru zecimale.");
             }
         });
 
@@ -64,22 +70,31 @@ public class GUIFustaPantaloni extends JFrame {
         setVisible(true);
     }
 
-    private String filtreazaFuste(Object[] v, String croi, boolean fermoar) {
-        String s = "";
+    private String filtreazaFuste(Object[] v, String tipCroi, boolean cuFermoar) {
+        String rezultat = "";
         for (Object o : v) {
             Fusta f = (Fusta) o;
-            if (f.getTipCroi().equalsIgnoreCase(croi) && f.isCuFermoar() == fermoar) s += f + "\n";
+            if (f.getTipCroi().equalsIgnoreCase(tipCroi) && f.isCuFermoar() == cuFermoar) {
+                rezultat += f + "\n";
+            }
         }
-        return s.isEmpty() ? "Nicio fusta." : s;
+        if (rezultat.isEmpty()) {
+            return "Nicio fusta nu respecta conditiile.\n";
+        }
+        return rezultat;
     }
-
-    private String filtreazaPantaloni(Object[] v, double pretMax, String mat) {
-        String s = "";
+    private String filtreazaPantaloni(Object[] v, double pretMax, String material) {
+        String rezultat = "";
         for (Object o : v) {
             Pantalon p = (Pantalon) o;
-            if (p.getPret() <= pretMax && p.getMaterial().equalsIgnoreCase(mat)) s += p + "\n";
+            if (p.getPret() <= pretMax && p.getMaterial().equalsIgnoreCase(material)) {
+                rezultat += p + "\n";
+            }
         }
-        return s.isEmpty() ? "Niciun pantalon." : s;
+        if (rezultat.isEmpty()) {
+            return "Niciun pantalon nu respecta conditiile.\n";
+        }
+        return rezultat;
     }
 }
 
