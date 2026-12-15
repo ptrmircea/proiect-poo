@@ -1,20 +1,16 @@
 package fusta_pantalon;
-
 import comun.Imbracaminte;
 import java.util.Scanner;
 import javax.swing.SwingUtilities;
-
 public class MainFustaPantaloni {
     public static void main(String[] args) {
         Imbracaminte articolFaraArg = new Imbracaminte();
         Fusta fustaFaraArg = new Fusta();
         Pantalon pantalonFaraArg = new Pantalon();
-
         System.out.println("Constructori fara argumente:");
         System.out.println("Articol: " + articolFaraArg);
         System.out.println("Fusta: " + fustaFaraArg);
         System.out.println("Pantalon: " + pantalonFaraArg);
-
         Imbracaminte articol = new Imbracaminte("Diesel", "32", "albastru", "denim", 150.0, 5);
         Fusta fusta = new Fusta("Orsay", "S", "negru", "poliester", 90.0, 15, true, true, "mini", "clos");
         Pantalon pantalon = new Pantalon("Guess", "M", "bej", "bumbac", 200.0, 8, true, true, "cargo", "inalta");
@@ -144,7 +140,6 @@ public class MainFustaPantaloni {
                 new Fusta("Superdry", "S", "alb", "bumbac", 260.0, 6, false, true, "mini", "plisat")
         };
     }
-
     private static Object[] creeazaPantaloni() {
         return new Object[] {
                 new Pantalon("Guess", "M", "bej", "bumbac", 200.0, 8, true, true, "cargo", "inalta"),
