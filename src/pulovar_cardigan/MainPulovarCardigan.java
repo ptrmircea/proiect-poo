@@ -1,5 +1,5 @@
 package pulovar_cardigan;
-
+import java.util.Scanner;
 import comun.Imbracaminte;
 
 public class MainPulovarCardigan {
@@ -161,6 +161,52 @@ public class MainPulovarCardigan {
         System.out.println("Vector cu 10 cardigane:");
         for (int i = 0; i < cardigane.length; i++) {
             System.out.println(cardigane[i]);
+        }
+
+        System.out.println();
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Pret maxim pulovar (cu punct pentru zecimale): ");
+        double pretMax = Double.parseDouble(sc.nextLine());
+        System.out.print("Anotimp pulovar: ");
+        String anotimp = sc.nextLine().trim();
+        System.out.println("Rezultate pulovare:");
+        afiseazaPulovare(pulovare, pretMax, anotimp);
+
+        System.out.println();
+        System.out.print("Marime cardigan: ");
+        String marime = sc.nextLine().trim();
+        System.out.print("Cardigan cu gluga (da/nu): ");
+        boolean areGluga = sc.nextLine().trim().equalsIgnoreCase("da");
+        System.out.println("Rezultate cardigane:");
+        afiseazaCardigane(cardigane, marime, areGluga);
+        sc.close();
+    }
+
+    public static void afiseazaPulovare(Object[] v, double pretMax, String anotimp) {
+        boolean gasit = false;
+        for (Object o : v) {
+            Pulovar p = (Pulovar) o;
+            if (p.getPret() <= pretMax && p.getAnotimp().equalsIgnoreCase(anotimp)) {
+                System.out.println(p);
+                gasit = true;
+            }
+        }
+        if (!gasit) {
+            System.out.println("Niciun pulovar nu respecta conditiile.");
+        }
+    }
+
+    public static void afiseazaCardigane(Object[] v, String marime, boolean areGluga) {
+        boolean gasit = false;
+        for (Object o : v) {
+            Cardigan c = (Cardigan) o;
+            if (c.getMarime().equalsIgnoreCase(marime) && c.isAreGluga() == areGluga) {
+                System.out.println(c);
+                gasit = true;
+            }
+        }
+        if (!gasit) {
+            System.out.println("Niciun cardigan nu respecta conditiile.");
         }
     }
 }
