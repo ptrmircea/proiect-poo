@@ -20,7 +20,6 @@ public class MainFustaPantaloni {
         System.out.println("Articol: " + articol);
         System.out.println("Fusta: " + fusta);
         System.out.println("Pantalon: " + pantalon);
-
         Imbracaminte copieArticol = new Imbracaminte(articol);
         Fusta copieFusta = new Fusta(fusta);
         Pantalon copiePantalon = new Pantalon(pantalon);

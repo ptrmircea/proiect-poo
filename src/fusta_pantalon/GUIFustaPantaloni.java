@@ -10,13 +10,11 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
-
 public class GUIFustaPantaloni extends JFrame {
     public GUIFustaPantaloni(Object[] fuste, Object[] pantaloni) {
         super("Fuste si pantaloni");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-
         JComboBox<String> listaCroi = new JComboBox<>(new String[]{"clos", "evazat", "creion", "plisat"});
         JComboBox<String> listaFermoar = new JComboBox<>(new String[]{"Da", "Nu"});
         JButton butonFuste = new JButton("Cauta fuste");
