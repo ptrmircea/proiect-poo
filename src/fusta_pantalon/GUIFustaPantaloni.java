@@ -24,7 +24,6 @@ public class GUIFustaPantaloni extends JFrame {
         randFuste.add(new JLabel("Fermoar:"));
         randFuste.add(listaFermoar);
         randFuste.add(butonFuste);
-
         JTextField campPretMax = new JTextField(7);
         JTextField campMaterial = new JTextField(10);
         JButton butonPantaloni = new JButton("Cauta pantaloni");

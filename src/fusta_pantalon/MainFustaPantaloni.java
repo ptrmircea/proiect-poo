@@ -23,7 +23,6 @@ public class MainFustaPantaloni {
         Imbracaminte copieArticol = new Imbracaminte(articol);
         Fusta copieFusta = new Fusta(fusta);
         Pantalon copiePantalon = new Pantalon(pantalon);
-
         copieArticol.setBrand("Gap");
         copieFusta.setBrand("Desigual");
         copiePantalon.setBrand("Replay");
