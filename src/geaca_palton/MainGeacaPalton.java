@@ -155,6 +155,22 @@ public class MainGeacaPalton {
             System.out.println((i + 1) + ". " + vPaltoane[i]);
         }
 
-        new GUIGeacaPalton(vGeci, vPaltoane);
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Filtre Geci:");
+        System.out.print("Introduceti sezonul gecii: ");
+        String sez = sc.nextLine();
+        System.out.print("Introduceti pretul maxim:");
+        double pretMaxim = sc.nextDouble();
+        sc.nextLine();
+        Geci_Conditii(vGeci, sez, pretMaxim);
+
+        System.out.println("Filtre Paltoane:");
+        System.out.print("Introduceti materialul paltonului: ");
+        String mat = sc.nextLine();
+        System.out.print("Sa fie captusit? (Da/Nu):");
+        boolean capt = sc.nextLine().equalsIgnoreCase("Da");
+        Paltoane_Conditii(vPaltoane, mat, capt);
+        sc.close();
     }
 }
